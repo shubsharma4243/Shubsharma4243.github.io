@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Sharma — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #1a4a6b;
+    --accent-light: #2a6a9b;
+    --ink: #0f0f0f;
+    --muted: #6b7280;
+    --rule: #e5e9ee;
+    --bg: #f9f8f6;
+    --white: #ffffff;
+    --tag-bg: #eef3f8;
+    --tag-border: #c8d9e8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(249,248,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 48px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 0; }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 60px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(26,74,107,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { animation: fadeUp 0.8s ease both; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--tag-border);
+    background: var(--tag-bg);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 520px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.875rem; font-weight: 500;
+    padding: 11px 24px; border-radius: 6px;
+    text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,74,107,0.25); }
+  .btn-outline {
+    background: transparent; color: var(--accent);
+    border: 1.5px solid var(--tag-border);
+  }
+  .btn-outline:hover { border-color: var(--accent); background: var(--tag-bg); }
+
+  .hero-meta {
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    display: flex; gap: 40px; flex-wrap: wrap;
+  }
+  .meta-item { }
+  .meta-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .meta-val { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+
+  /* ── SECTION TITLES ── */
+  .sec-label {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 3.5px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--ink); letter-spacing: -0.5px;
+    margin-bottom: 40px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .about-text p { font-size: 0.95rem; color: #444; line-height: 1.8; font-weight: 300; margin-bottom: 16px; }
+  .about-facts { display: flex; flex-direction: column; gap: 16px; }
+  .fact {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .fact-icon { font-size: 1.3rem; }
+  .fact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .fact-val { font-size: 0.9rem; font-weight: 500; color: var(--ink); margin-top: 2px; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .skill-card {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 22px 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover { border-color: var(--tag-border); box-shadow: 0 4px 16px rgba(26,74,107,0.08); }
+  .skill-card-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--tag-bg); color: var(--accent);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 4px 12px; border-radius: 20px;
+    border: 1px solid var(--tag-border);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg); }
+  .projects-list { display: flex; flex-direction: column; gap: 20px; }
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .project-card:hover { box-shadow: 0 8px 32px rgba(26,74,107,0.1); border-color: var(--tag-border); }
+  .project-body { flex: 1; }
+  .project-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; font-weight: 300; margin-bottom: 14px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 7px; }
+  .stack-tag {
+    font-size: 0.75rem; font-weight: 500;
+    background: var(--tag-bg); color: var(--accent);
+    padding: 3px 10px; border-radius: 12px;
+    border: 1px solid var(--tag-border);
+  }
+  .project-link {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.8rem; font-weight: 500; color: var(--accent);
+    text-decoration: none; padding: 8px 16px;
+    border: 1.5px solid var(--tag-border); border-radius: 6px;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .project-link:hover { background: var(--tag-bg); border-color: var(--accent); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--white); }
+  .edu-list { display: flex; flex-direction: column; gap: 0; }
+  .edu-item {
+    display: flex; gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-year {
+    flex-shrink: 0; width: 90px;
+    font-size: 0.8rem; color: var(--muted); font-weight: 400; padding-top: 3px;
+  }
+  .edu-dot {
+    flex-shrink: 0; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--accent);
+    margin-top: 5px;
+  }
+  .edu-content { flex: 1; }
+  .edu-degree { font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-bottom: 3px; }
+  .edu-inst { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+  .edu-score { font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+
+  /* ── CERT ── */
+  #certifications { background: var(--bg); }
+  .cert-card {
+    background: var(--white); border: 1px solid var(--rule);
+    border-radius: 10px; padding: 22px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .cert-name { font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  .cert-issuer { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .cert-year { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--tag-bg); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--tag-border); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .contact-card {
+    background: var(--bg); border: 1px solid var(--rule);
+    border-radius: 10px; padding: 20px 22px;
+    text-decoration: none; transition: all 0.2s;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .contact-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(26,74,107,0.08); transform: translateY(-2px); }
+  .contact-icon { font-size: 1.4rem; }
+  .contact-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .contact-val { font-size: 0.88rem; font-weight: 500; color: var(--ink); margin-top: 2px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 28px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 18px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .project-card { flex-direction: column; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Shubham Sharma</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-tag">Available for Placement 2027</div>
+      <h1 class="hero-name">Hi, I'm<br><span>Shubham Sharma</span></h1>
+      <p class="hero-desc">
+        ECE student & web developer passionate about building clean, functional web applications using HTML, CSS, JavaScript, and Node.js.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+        <a href="https://github.com/Shubsharma4243" target="_blank" class="btn btn-outline">GitHub ↗</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <div class="meta-label">Degree</div>
+          <div class="meta-val">B.Tech — ECE</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">University</div>
+          <div class="meta-val">MMU Mullana</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">CGPA</div>
+          <div class="meta-val">7.0 / 10</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Graduating</div>
+          <div class="meta-val">2027</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container reveal">
+    <div class="sec-label">About Me</div>
+    <div class="sec-title">Who I Am</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a final-year Electronics & Communication Engineering student at Maharishi Markandeshwar University, Mullana, with a strong interest in software development and web technologies.</p>
+        <p>I enjoy building things that live on the internet — from interactive games to functional tools. I'm always learning and looking to apply my skills in real-world projects and internships.</p>
+        <p>Outside of coding, I'm actively preparing for campus placements and working on expanding my project portfolio on GitHub.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact">
+          <div class="fact-icon">🎓</div>
+          <div>
+            <div class="fact-label">University</div>
+            <div class="fact-val">MMU Mullana</div>
+          </div>
+        </div>
+        <div class="fact">
+          <div class="fact-icon">📍</div>
+          <div>
+            <div class="fact-label">Location</div>
+            <div class="fact-val">Ambala, Haryana</div>
+          </div>
+        </div>
+        <div class="fact">
+          <div class="fact-icon">💼</div>
+          <div>
+            <div class="fact-label">Looking For</div>
+            <div class="fact-val">Placement / Internship</div>
+          </div>
+        </div>
+        <div class="fact">
+          <div class="fact-icon">📧</div>
+          <div>
+            <div class="fact-label">Email</div>
+            <div class="fact-val">shubh.sharma.4243@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container reveal">
+    <div class="sec-label">What I Know</div>
+    <div class="sec-title">Technical Skills</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">Languages</div>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Runtime</div>
+        <div class="tags">
+          <span class="tag">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Tools & Platforms</div>
+        <div class="tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Concepts</div>
+        <div class="tags">
+          <span class="tag">Responsive Design</span>
+          <span class="tag">DOM Manipulation</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container reveal">
+    <div class="sec-label">What I've Built</div>
+    <div class="sec-title">Projects</div>
+    <div class="projects-list">
+
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-name">Stopwatch Application</div>
+          <p class="project-desc">A fully functional stopwatch with start, stop, reset, and lap recording features. Built with precise millisecond timing using JavaScript's setInterval() and a clean responsive UI.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML</span>
+            <span class="stack-tag">CSS</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+        <a href="https://github.com/Shubsharma4243" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-name">Tic Tac Toe Game</div>
+          <p class="project-desc">A two-player Tic Tac Toe game with real-time win detection, draw handling, score tracking, and a restart feature. Demonstrates strong DOM manipulation and game logic skills.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML</span>
+            <span class="stack-tag">CSS</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+        <a href="https://github.com/Shubsharma4243" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container reveal">
+    <div class="sec-label">Academic Background</div>
+    <div class="sec-title">Education</div>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-year">2023 – 2027</div>
+        <div class="edu-dot"></div>
+        <div class="edu-content">
+          <div class="edu-degree">B.Tech — Electronics & Communication Engineering</div>
+          <div class="edu-inst">Maharishi Markandeshwar University (MMU), Mullana</div>
+          <div class="edu-score">CGPA: 7.0 / 10 (Current)</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2023</div>
+        <div class="edu-dot"></div>
+        <div class="edu-content">
+          <div class="edu-degree">Class XII — HBSE Board</div>
+          <div class="edu-inst">MDN Public School, Kalayat</div>
+          <div class="edu-score">75.6%</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2021</div>
+        <div class="edu-dot"></div>
+        <div class="edu-content">
+          <div class="edu-degree">Class X — CBSE Board</div>
+          <div class="edu-inst">MDN Public School, Kalayat</div>
+          <div class="edu-score">73.4%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container reveal">
+    <div class="sec-label">Credentials</div>
+    <div class="sec-title">Certifications</div>
+    <div class="cert-card">
+      <div>
+        <div class="cert-name">Web Development Training</div>
+        <div class="cert-issuer">Micro IT — HTML, CSS, JavaScript & Node.js</div>
+      </div>
+      <div class="cert-year">2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container reveal">
+    <div class="sec-label">Get In Touch</div>
+    <div class="sec-title">Contact Me</div>
+    <div class="contact-grid">
+      <a href="mailto:shubh.sharma.4243@gmail.com" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">shubh.sharma.4243@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+919992155782" class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">+91 99921 55782</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/shubham-sharma-97a3a6368" target="_blank" class="contact-card">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val">shubham-sharma-97a3a6368</div>
+        </div>
+      </a>
+      <a href="https://github.com/Shubsharma4243" target="_blank" class="contact-card">
+        <div class="contact-icon">🐙</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-val">Shubsharma4243</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Shubham Sharma &nbsp;·&nbsp; 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
